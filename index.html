@@ -1,0 +1,30 @@
+const SCRIPT_URL = "TEMPEL_URL_WEB_APP_ANDA_DISINI";
+
+// Ambil data dari Google Sheets saat load
+async function loadDataFromSheets() {
+    const response = await fetch(SCRIPT_URL);
+    const data = await response.json();
+    fleetData = data;
+    applyFilters();
+    populateFilters();
+}
+
+// Simpan data ke Google Sheets
+async function saveData() {
+    const item = {
+        app: document.getElementById('inApp').value.toUpperCase(),
+        // ... ambil semua field lainnya seperti kode sebelumnya ...
+        id: document.getElementById('inId').value.toUpperCase(),
+        status: document.getElementById('inStatus').value,
+        // ... dst
+    };
+
+    // Kirim ke Google Sheets
+    await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(item)
+    });
+
+    closeModal();
+    loadDataFromSheets(); // Refresh tampilan
+}
